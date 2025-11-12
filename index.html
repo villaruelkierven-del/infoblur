@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InfoBlur - Your News, Uncluttered</title>
+    <!-- Load Tailwind CSS from CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Add Inter font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Use Inter font as the default sans-serif font */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom class for the active filter button */
+        .filter-btn-active {
+            background-color: #3b82f6; /* bg-blue-600 */
+            color: #ffffff; /* text-white */
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-gray-100 font-sans antialiased">
+
+    <!-- Header -->
+    <header class="bg-slate-900/80 backdrop-blur-sm sticky top-0 z-50 border-b border-slate-700">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="text-2xl font-bold text-white">
+                Info<span class="text-blue-500">Blur</span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex space-x-6 items-center">
+                <a href="#home" class="text-gray-300 hover:text-blue-500 transition-colors duration-200">Home</a>
+                <a href="#features" class="text-gray-300 hover:text-blue-500 transition-colors duration-200">Features</a>
+                <a href="#latest" class="text-gray-300 hover:text-blue-500 transition-colors duration-200">Latest News</a>
+                <a href="#about" class="text-gray-300 hover:text-blue-500 transition-colors duration-200">About</a>
+                <button class="bg-blue-600 text-white px-5 py-2 rounded-lg font-medium hover:bg-blue-700 transition-all duration-300 shadow-lg hover:shadow-blue-500/30">
+                    Subscribe
+                </button>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <div class="md:hidden">
+                <button id="menu-btn" type="button" class="text-gray-300 hover:text-white focus:outline-none">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-slate-800">
+            <a href="#home" class="block py-3 px-6 text-gray-200 hover:bg-slate-700">Home</a>
+            <a href="#features" class="block py-3 px-6 text-gray-200 hover:bg-slate-700">Features</a>
+            <a href="#latest" class="block py-3 px-6 text-gray-200 hover:bg-slate-700">Latest News</a>
+            <a href="#about" class="block py-3 px-6 text-gray-200 hover:bg-slate-700">About</a>
+            <div class="p-4">
+                <button class="w-full bg-blue-600 text-white px-5 py-2 rounded-lg font-medium hover:bg-blue-700 transition-all duration-300">
+                    Subscribe
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="container mx-auto px-6 py-24 md:py-32 text-center">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-white leading-tight mb-6">
+                Get the News You Need.
+                <br>
+                <span class="text-blue-500">None of the Noise.</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-10">
+                InfoBlur uses smart filtering to deliver top stories, AI-powered summaries, and a clean reading experience. Stop sorting, start knowing.
+            </p>
+            <div class="flex justify-center space-x-4">
+                <button class="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold text-lg hover:bg-blue-700 transition-all duration-300 shadow-xl hover:shadow-blue-500/40 transform hover:-translate-y-1">
+                    Get Started Free
+                </button>
+                <button class="bg-slate-700 text-gray-200 px-8 py-3 rounded-lg font-semibold text-lg hover:bg-slate-600 transition-all duration-300 shadow-lg transform hover:-translate-y-1">
+                    Learn More
+                </button>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="bg-slate-800 py-20 md:py-24">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Why You'll Love InfoBlur</h2>
+                    <p class="text-lg text-gray-400 max-w-2xl mx-auto">The features that put you in control of your news feed.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Feature 1 -->
+                    <div class="bg-slate-700 p-8 rounded-xl shadow-lg transform transition-all duration-300 hover:scale-105 hover:bg-slate-600">
+                        <div class="bg-blue-500 text-white w-14 h-14 rounded-full flex items-center justify-center mb-5 shadow-lg">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707.707M12 21v-1m0-8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-white mb-3">AI Summaries</h3>
+                        <p class="text-gray-300">Get the gist in seconds. Our AI summarizes long articles so you can stay informed, faster.</p>
+                    </div>
+                    <!-- Feature 2 -->
+                    <div class="bg-slate-700 p-8 rounded-xl shadow-lg transform transition-all duration-300 hover:scale-105 hover:bg-slate-600">
+                        <div class="bg-blue-500 text-white w-14 h-14 rounded-full flex items-center justify-center mb-5 shadow-lg">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-white mb-3">Real-Time Updates</h3>
+                        <p class="text-gray-300">Breaking news as it happens. We source from thousands of global outlets, 24/7.</p>
+                    </div>
+                    <!-- Feature 3 -->
+                    <div class="bg-slate-700 p-8 rounded-xl shadow-lg transform transition-all duration-300 hover:scale-105 hover:bg-slate-600">
+                        <div class="bg-blue-500 text-white w-14 h-14 rounded-full flex items-center justify-center mb-5 shadow-lg">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-white mb-3">Personalized Filters</h3>
+                        <p class="text-gray-300">You decide what's important. Filter out clickbait, gossip, and noise. See only what matters to you.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive News Filter Section -->
+        <section id="latest" class="py-20 md:py-24">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Explore the Latest News</h2>
+                    <p class="text-lg text-gray-400 max-w-2xl mx-auto">Click a category to filter the headlines.</p>
+                </div>
+                
+                <!-- Filter Buttons -->
+                <div id="filter-buttons" class="flex flex-wrap justify-center gap-3 mb-12">
+                    <button class="filter-btn filter-btn-active px-5 py-2 rounded-lg font-medium transition-all duration-300" data-filter="all">All News</button>
+                    <button class="filter-btn bg-slate-700 hover:bg-blue-600 hover:text-white px-5 py-2 rounded-lg font-medium transition-all duration-300" data-filter="technology">Technology</button>
+                    <button class="filter-btn bg-slate-700 hover:bg-blue-600 hover:text-white px-5 py-2 rounded-lg font-medium transition-all duration-300" data-filter="business">Business</button>
+                    <button class="filter-btn bg-slate-700 hover:bg-blue-600 hover:text-white px-5 py-2 rounded-lg font-medium transition-all duration-300" data-filter="politics">Politics</button>
+                    <button class="filter-btn bg-slate-700 hover:bg-blue-600 hover:text-white px-5 py-2 rounded-lg font-medium transition-all duration-300" data-filter="sports">Sports</button>
+                </div>
+
+                <!-- News Card Grid -->
+                <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Card 1 (Tech) -->
+                    <div class="news-card bg-slate-800 rounded-xl overflow-hidden shadow-lg transform transition-all duration-300 ease-in-out" data-category="technology">
+                        <img src="https://placehold.co/600x400/334155/e2e8f0?text=Tech+News" alt="Tech News" class="w-full h-48 object-cover" onerror="this.src='https://placehold.co/600x400/334155/e2e8f0?text=Image+Error'">
+                        <div class="p-6">
+                            <span class="text-blue-400 text-sm font-medium">Technology</span>
+                            <h3 class="text-xl font-semibold text-white my-2 h-14">New AI Model Breaks Benchmarks</h3>
+                            <p class="text-gray-400 text-sm h-12">Researchers announce a breakthrough in large language model efficiency...</p>
+                        </div>
+                    </div>
+                    <!-- Card 2 (Business) -->
+                    <div class="news-card bg-slate-800 rounded-xl overflow-hidden shadow-lg transform transition-all duration-300 ease-in-out" data-category="business">
+                        <img src="https://placehold.co/600x400/334155/e2e8f0?text=Business+News" alt="Business News" class="w-full h-48 object-cover" onerror="this.src='https://placehold.co/600x400/334155/e2e8f0?text=Image+Error'">
+                        <div class="p-6">
+                            <span class="text-green-400 text-sm font-medium">Business</span>
+                            <h3 class="text-xl font-semibold text-white my-2 h-14">Global Markets React to New Fed Policy</h3>
+                            <p class="text-gray-400 text-sm h-12">Stocks see volatility as new interest rates are announced by the central bank...</p>
+                        </div>
+                    </div>
+                    <!-- Card 3 (Sports) -->
+                    <div class="news-card bg-slate-800 rounded-xl overflow-hidden shadow-lg transform transition-all duration-300 ease-in-out" data-category="sports">
+                        <img src="https://placehold.co/600x400/334155/e2e8f0?text=Sports+News" alt="Sports News" class="w-full h-48 object-cover" onerror="this.src='https://placehold.co/600x400/334155/e2e8f0?text=Image+Error'">
+                        <div class="p-6">
+                            <span class="text-red-400 text-sm font-medium">Sports</span>
+                            <h3 class="text-xl font-semibold text-white my-2 h-14">Hawks Win Championship in Overtime</h3>
+                            <p class="text-gray-400 text-sm h-12">A last-second shot seals the victory in a stunning finals upset...</p>
+                        </div>
+                    </div>
+                    <!-- Card 4 (Politics) -->
+                    <div class="news-card bg-slate-800 rounded-xl overflow-hidden shadow-lg transform transition-all duration-300 ease-in-out" data-category="politics">
+                        <img src="https://placehold.co/600x400/334155/e2e8f0?text=Politics+News" alt="Politics News" class="w-full h-48 object-cover" onerror="this.src='https://placehold.co/600x400/334155/e2e8f0?text=Image+Error'">
+                        <div class="p-6">
+                            <span class="text-yellow-400 text-sm font-medium">Politics</span>
+                            <h3 class="text-xl font-semibold text-white my-2 h-14">New International Trade Deal Signed</h3>
+                            <p class="text-gray-400 text-sm h-12">Leaders from three nations gather to sign a historic new trade agreement...</p>
+                        </div>
+                    </div>
+                    <!-- Card 5 (Technology) -->
+                    <div class="news-card bg-slate-800 rounded-xl overflow-hidden shadow-lg transform transition-all duration-300 ease-in-out" data-category="technology">
+                        <img src="https://placehold.co/600x400/334155/e2e8f0?text=Tech+News" alt="Tech News" class="w-full h-48 object-cover" onerror="this.src='https://placehold.co/600x400/334155/e2e8f0?text=Image+Error'">
+                        <div class="p-6">
+                            <span class="text-blue-400 text-sm font-medium">Technology</span>
+                            <h3 class="text-xl font-semibold text-white my-2 h-14">Quantum Computing Hits New Milestone</h3>
+                            <p class="text-gray-400 text-sm h-12">A university lab achieves stable qubit performance for a record-breaking duration...</p>
+                        </div>
+                    </div>
+                    <!-- Card 6 (Business) -->
+                    <div class="news-card bg-slate-800 rounded-xl overflow-hidden shadow-lg transform transition-all duration-300 ease-in-out" data-category="business">
+                        <img src="https://placehold.co/600x400/334155/e2e8f0?text=Business+News" alt="Business News" class="w-full h-48 object-cover" onerror="this.src='https://placehold.co/600x400/334155/e2e8f0?text=Image+Error'">
+                        <div class="p-6">
+                            <span class="text-green-400 text-sm font-medium">Business</span>
+                            <h3 class="text-xl font-semibold text-white my-2 h-14">Startup IPO Soars on First Day</h3>
+                            <p class="text-gray-400 text-sm h-12">The tech darling 'Innovate' sees its stock price double after its public offering...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA Section -->
+        <section id="about" class="bg-blue-600 py-20 md:py-24">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">Ready to Unblur Your News?</h2>
+                <p class="text-lg md:text-xl text-blue-100 max-w-2xl mx-auto mb-10">
+                    Download the InfoBlur app today or sign up for our daily newsletter to get started.
+                </p>
+                <button class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold text-lg hover:bg-gray-100 transition-all duration-300 shadow-xl transform hover:-translate-y-1">
+                    Download The App
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 border-t border-slate-700 py-12">
+        <div class="container mx-auto px-6 text-center text-gray-400">
+            <p class="text-lg font-bold text-white mb-2">
+                Info<span class="text-blue-500">Blur</span>
+            </p>
+            <p class="mb-4">Your News, Uncluttered.</p>
+            <div class="flex justify-center space-x-6 mb-6">
+                <a href="#" class="hover:text-blue-500 transition-colors duration-200">Facebook</a>
+                <a href="#" class="hover:text-blue-500 transition-colors duration-200">Twitter / X</a>
+                <a href="#" class="hover:text-blue-500 transition-colors duration-200">LinkedIn</a>
+            </div>
+            <p>&copy; 2025 InfoBlur. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- Mobile Menu Toggle ---
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                // Toggle ARIA expanded attribute for accessibility
+                const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+                menuBtn.setAttribute('aria-expanded', !isExpanded);
+            });
+
+            // --- Interactive News Filter ---
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const newsCards = document.querySelectorAll('.news-card');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const filter = button.dataset.filter;
+
+                    // Update active button style
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove('filter-btn-active', 'bg-slate-700');
+                        if (btn === button) {
+                            btn.classList.add('filter-btn-active');
+                        } else {
+                            btn.classList.add('bg-slate-700');
+                        }
+                    });
+
+                    // Filter cards with a smooth animation
+                    newsCards.forEach(card => {
+                        const cardCategory = card.dataset.category;
+                        const shouldShow = (filter === 'all' || cardCategory === filter);
+
+                        if (shouldShow) {
+                            // Show card
+                            card.classList.remove('hidden', 'opacity-0', 'scale-90');
+                        } else {
+                            // Hide card
+                            card.classList.add('opacity-0', 'scale-90');
+                            // Use setTimeout to add 'hidden' after the transition completes
+                            setTimeout(() => {
+                                card.classList.add('hidden');
+                            }, 300); // Must match the transition duration
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
